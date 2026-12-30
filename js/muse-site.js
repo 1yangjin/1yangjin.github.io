@@ -1,11 +1,11 @@
 /* Muse site player + PJAX: include once per page (except homepage).
-   <script src="/yangjin.github.io/js/muse-site.js" defer></script>
+   <script src="/js/muse-site.js" defer></script>
    Keeps the playlist playing across page switches by only swapping article.main. */
 (function () {
   if (window.__museSiteLoaded) return;
   window.__museSiteLoaded = true;
 
-  var BASE = '/yangjin.github.io/';
+  var BASE = '/';
   var PLAYLIST_ID = '6913419280';
 
   function isHome(u) {
