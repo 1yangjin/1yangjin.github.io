@@ -26,7 +26,8 @@
     '.aplayer-lrc{bottom:76px!important;transition:bottom .3s ease,opacity .3s ease;background:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;z-index:10000!important;pointer-events:none}',
     'body .aplayer-lrc p{color:#444!important;text-shadow:0 1px 2px rgba(255,255,255,.95),0 0 8px rgba(255,255,255,.9)}',
     'body .aplayer-lrc p.aplayer-lrc-current{color:#111!important;font-weight:600}',
-    '#aplayer.aplayer-narrow .aplayer-lrc{bottom:8px!important;opacity:.75}'
+    '#aplayer.aplayer-narrow .aplayer-lrc{bottom:8px!important;opacity:.75}',
+    'html.dark #aplayer .aplayer-body{background:rgba(28,28,28,.9)}html.dark #aplayer .aplayer-title,html.dark #aplayer .aplayer-author,html.dark #aplayer .aplayer-info .aplayer-music{color:#a8a8a8}html.dark #aplayer .aplayer-list{background:rgba(28,28,28,.96);color:#9a9a9a}html.dark body .aplayer-lrc p{color:#8c8c8c!important;text-shadow:0 1px 2px rgba(0,0,0,.9)}html.dark body .aplayer-lrc p.aplayer-lrc-current{color:#b5b5b5!important}'
   ].join('\n');
   document.head.appendChild(css);
 
@@ -40,7 +41,7 @@
     if (document.getElementById('aplayer')) return;
     var div = document.createElement('div');
     div.id = 'aplayer';
-    document.documentElement.appendChild(div); /* outside body filter */
+    document.body.appendChild(div);
 
     var apis = [
       'https://api.injahow.cn/meting/?server=netease&type=playlist&id=' + PLAYLIST_ID,

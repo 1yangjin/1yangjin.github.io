@@ -162,10 +162,19 @@ blockquote:not(:hover) {
 
 
 
-/* Dark mode: mimic browser force-dark inversion, light mode untouched */
-html.dark { background: #111; }
-html.dark body { filter: invert(0.92) hue-rotate(180deg); background: #fff; }
-html.dark img, html.dark video, html.dark iframe { filter: invert(1) hue-rotate(180deg) brightness(0.85); }
-html.dark #aplayer { filter: invert(0.92) hue-rotate(180deg); }
-html.dark #aplayer img { filter: invert(1) hue-rotate(180deg) brightness(0.85); }
+
+/* Dark mode: sampled from Huawei browser force-dark look */
+html.dark body, html.dark .main { background: #121212; color: #9a9a9a; }
+html.dark .masthead { background: #121212; border-right-color: #2b2b2b; }
+html.dark h1, html.dark h2, html.dark h3, html.dark h4, html.dark h5, html.dark h6 { color: #a8a8a8; }
+html.dark a { color: #9a9a9a; }
+html.dark .masthead .menu a { background: #4d4d4d; color: #9a9a9a; }
+html.dark .masthead .menu .active a { background: #161616; border: 1px solid #555; color: #a8a8a8; }
+html.dark hr { border-color: #3a3a3a; }
+html.dark blockquote { color: #8c8c8c; border-left-color: #3d3d3d; }
+html.dark code, html.dark pre { background: #1c1c1c; color: #9a9a9a; }
+html.dark #TableOfContents { background-color: #1c1c1c; }
+html.dark table th, html.dark table td { border-color: #333; }
+html.dark .copyright, html.dark footer { color: #7d7d7d; }
+html.dark img { opacity: .75; }
 #theme-toggle { cursor: pointer; }
