@@ -180,4 +180,7 @@ html.dark img { opacity: .6; }
 html.dark iframe { filter: invert(0.88) hue-rotate(180deg) brightness(0.85); }
 #theme-toggle { cursor: pointer; }
 html.dark audio { filter: invert(0.88) hue-rotate(180deg) brightness(0.9); }
-html.dark table, html.dark table th, html.dark table td { background: #1a1a1a !important; color: #9a9a9a; }
+html.dark table { background: transparent !important; }
+html.dark table th { background: #262626 !important; color: #a8a8a8; }
+html.dark table td { background: #1e1e1e !important; color: #9a9a9a; }
+html.dark table tr:nth-child(even) td { background: #191919 !important; }
