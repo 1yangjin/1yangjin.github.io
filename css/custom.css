@@ -170,8 +170,8 @@ html.dark h1, html.dark h2, html.dark h3, html.dark h4, html.dark h5, html.dark 
 html.dark a { color: #9a9a9a; }
 html.dark .masthead .menu a { background: #4d4d4d; color: #9a9a9a; }
 html.dark .masthead .menu .active a { background: #161616; border: 1px solid #555; color: #a8a8a8; }
-html.dark hr { border-color: #3a3a3a; }
-html.dark blockquote { color: #8c8c8c; border-left-color: #3d3d3d; }
+html.dark hr { border-color: #6a6a6a; background: #6a6a6a; }
+html.dark blockquote { color: #8c8c8c; border-left-color: #5a5a5a; }
 html.dark code, html.dark pre { background: #1c1c1c; color: #9a9a9a; }
 html.dark #TableOfContents { background-color: #1c1c1c; }
 html.dark table th, html.dark table td { border-color: #333; }
