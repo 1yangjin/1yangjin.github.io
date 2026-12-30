@@ -141,3 +141,6 @@
     initPlayer();
   }
 })();
+
+/* Click heart effect, restored 2026-12-30 */
+(function(){var colors=['#e91e63','#f06292','#ff8a80','#ba68c8','#64b5f6'];document.addEventListener('click',function(e){var h=document.createElement('span');h.textContent='❤';h.style.cssText='position:fixed;left:'+(e.clientX-8)+'px;top:'+(e.clientY-8)+'px;color:'+colors[Math.floor(Math.random()*colors.length)]+';font-size:16px;pointer-events:none;z-index:99999;transition:all 1s ease-out;opacity:1';document.body.appendChild(h);requestAnimationFrame(function(){h.style.top=(e.clientY-60)+'px';h.style.opacity='0'});setTimeout(function(){h.remove()},1050)});})();
