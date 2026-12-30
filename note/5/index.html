@@ -149,41 +149,7 @@ var _hmt = _hmt || [];
   }
   tryApi(0);
 })();
-</script><script>
-(function(){
-  function isHome(u){return u.pathname==='/yangjin.github.io/'||u.pathname==='/yangjin.github.io/index.html';}
-  async function go(url,push){
-    try{
-      var res=await fetch(url,{headers:{'X-Requested-With':'pjax'}});
-      if(!res.ok) throw new Error(res.status);
-      var html=await res.text();
-      var doc=new DOMParser().parseFromString(html,'text/html');
-      var next=doc.querySelector('article.main');
-      var cur=document.querySelector('article.main');
-      if(!next||!cur) throw new Error('no main');
-      cur.innerHTML=next.innerHTML;
-      document.title=doc.title;
-      if(push) history.pushState({pjax:true},'',url);
-      window.scrollTo(0,0);
-    }catch(e){ location.href=url; }
-  }
-  document.addEventListener('click',function(e){
-    var a=e.target.closest('a[href]'); if(!a) return;
-    if(a.target&&a.target!=='_self') return;
-    var url; try{url=new URL(a.href,location.href);}catch(_){return;}
-    if(url.origin!==location.origin) return;
-    if(!url.pathname.startsWith('/yangjin.github.io/')) return;
-    if(isHome(url)) return; /* 主页正常跳转，音乐停止 */
-    if(url.pathname===location.pathname&&url.hash) return;
-    e.preventDefault(); go(url.href,true);
-  });
-  window.addEventListener('popstate',function(){
-    var url=new URL(location.href);
-    if(isHome(url)){location.reload();return;}
-    go(location.href,false);
-  });
-})();
-</script></body>
+</script><script src="/yangjin.github.io/js/muse-site.js" defer></script></body>
 </html>
   
    
