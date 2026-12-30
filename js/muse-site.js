@@ -1,0 +1,108 @@
+/* Muse site player + PJAX: include once per page (except homepage).
+   <script src="/yangjin.github.io/js/muse-site.js" defer></script>
+   Keeps the playlist playing across page switches by only swapping article.main. */
+(function () {
+  if (window.__museSiteLoaded) return;
+  window.__museSiteLoaded = true;
+
+  var BASE = '/yangjin.github.io/';
+  var PLAYLIST_ID = '6913419280';
+
+  function isHome(u) {
+    return u.pathname === BASE || u.pathname === BASE + 'index.html';
+  }
+
+  /* ---------- styles ---------- */
+  var css = document.createElement('style');
+  css.textContent = [
+    '#aplayer.aplayer-fixed{background:transparent;box-shadow:none;max-width:340px;z-index:9999}',
+    '#aplayer.aplayer-fixed .aplayer-body{width:min(340px,calc(100vw - 20px))!important;left:0!important;background:rgba(255,255,255,.55);border-radius:8px 8px 0 0}',
+    '#aplayer .aplayer-info{display:block!important}',
+    '#aplayer .aplayer-title,#aplayer .aplayer-author{color:#333}',
+    '#aplayer .aplayer-controller .aplayer-time{display:block!important}',
+    '#aplayer .aplayer-icon-back,#aplayer .aplayer-icon-play,#aplayer .aplayer-icon-forward,#aplayer .aplayer-icon-volume-down{display:inline-block!important}',
+    '#aplayer .aplayer-list{background:rgba(255,255,255,.9)}',
+    /* lyrics: no frosted glass over them, keep readable on any background */
+    '.aplayer-lrc{background:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;z-index:10000!important;pointer-events:none}',
+    '.aplayer-lrc p{color:#eee!important;text-shadow:0 1px 3px rgba(0,0,0,.85),0 0 6px rgba(0,0,0,.6)}',
+    '.aplayer-lrc p.aplayer-lrc-current{color:#fff!important;font-weight:600}'
+  ].join('\n');
+  document.head.appendChild(css);
+
+  var link = document.createElement('link');
+  link.rel = 'stylesheet';
+  link.href = 'https://cdn.jsdelivr.net/npm/aplayer@1.10.1/dist/APlayer.min.css';
+  document.head.appendChild(link);
+
+  /* ---------- player ---------- */
+  function initPlayer() {
+    if (document.getElementById('aplayer')) return;
+    var div = document.createElement('div');
+    div.id = 'aplayer';
+    document.body.appendChild(div);
+
+    var apis = [
+      'https://api.injahow.cn/meting/?server=netease&type=playlist&id=' + PLAYLIST_ID,
+      'https://api.moeyao.cn/meting/?server=netease&type=playlist&id=' + PLAYLIST_ID,
+      'https://api.i-meto.com/meting/api?server=netease&type=playlist&id=' + PLAYLIST_ID
+    ];
+    function tryApi(i) {
+      if (i >= apis.length) return;
+      fetch(apis[i]).then(function (r) { return r.json(); }).then(function (list) {
+        if (!list || !list.length) throw new Error('empty');
+        window.__musePlayer = new APlayer({
+          container: div, fixed: true, mini: false, autoplay: false,
+          order: 'random', volume: 0.8, lrcType: 3, audio: list
+        });
+      }).catch(function () { tryApi(i + 1); });
+    }
+    if (window.APlayer) { tryApi(0); return; }
+    var s = document.createElement('script');
+    s.src = 'https://cdn.jsdelivr.net/npm/aplayer@1.10.1/dist/APlayer.min.js';
+    s.onload = function () { tryApi(0); };
+    document.body.appendChild(s);
+  }
+
+  /* ---------- PJAX navigation ---------- */
+  function go(url, push) {
+    fetch(url, { headers: { 'X-Requested-With': 'pjax' } })
+      .then(function (res) { if (!res.ok) throw new Error(res.status); return res.text(); })
+      .then(function (html) {
+        var doc = new DOMParser().parseFromString(html, 'text/html');
+        var next = doc.querySelector('article.main');
+        var cur = document.querySelector('article.main');
+        if (!next || !cur) throw new Error('no main');
+        cur.innerHTML = next.innerHTML;
+        document.title = doc.title;
+        if (push) history.pushState({ pjax: true }, '', url);
+        window.scrollTo(0, 0);
+      })
+      .catch(function () { location.href = url; });
+  }
+
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a) return;
+    if (a.target && a.target !== '_self') return;
+    var url;
+    try { url = new URL(a.href, location.href); } catch (_) { return; }
+    if (url.origin !== location.origin) return;
+    if (url.pathname.indexOf(BASE) !== 0) return;
+    if (isHome(url)) return; /* homepage: normal navigation, music stops */
+    if (url.pathname === location.pathname && url.hash) return;
+    e.preventDefault();
+    go(url.href, true);
+  });
+
+  window.addEventListener('popstate', function () {
+    var url = new URL(location.href);
+    if (isHome(url)) { location.reload(); return; }
+    go(location.href, false);
+  });
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initPlayer);
+  } else {
+    initPlayer();
+  }
+})();
