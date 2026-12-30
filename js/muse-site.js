@@ -95,6 +95,7 @@
         }
         var tm = html.match(/<title[^>]*>([^<]*)<\/title>/);
         document.title = tm ? tm[1] : doc.title;
+        updateNav(url);
         if (push) history.pushState({ pjax: true }, '', url);
         window.scrollTo(0, 0);
       })
@@ -121,6 +122,7 @@
     go(location.href, false);
   });
 
+  updateNav(location.href);
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', initPlayer);
   } else {
