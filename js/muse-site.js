@@ -26,8 +26,7 @@
     '.aplayer-lrc{bottom:76px!important;transition:bottom .3s ease,opacity .3s ease;background:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;z-index:10000!important;pointer-events:none}',
     'body .aplayer-lrc p{color:#444!important;text-shadow:0 1px 2px rgba(255,255,255,.95),0 0 8px rgba(255,255,255,.9)}',
     'body .aplayer-lrc p.aplayer-lrc-current{color:#111!important;font-weight:600}',
-    '#aplayer.aplayer-narrow .aplayer-lrc{bottom:8px!important;opacity:.75}',
-    'html.dark #aplayer .aplayer-body{background:rgba(35,38,46,.8)}html.dark #aplayer .aplayer-title,html.dark #aplayer .aplayer-author,html.dark #aplayer .aplayer-info .aplayer-music{color:#eee}html.dark #aplayer .aplayer-list{background:rgba(35,38,46,.96);color:#ddd}html.dark body .aplayer-lrc p{color:#d0d0d0!important;text-shadow:0 1px 2px rgba(0,0,0,.9),0 0 8px rgba(0,0,0,.9)}html.dark body .aplayer-lrc p.aplayer-lrc-current{color:#fff!important}'
+    '#aplayer.aplayer-narrow .aplayer-lrc{bottom:8px!important;opacity:.75}'
   ].join('\n');
   document.head.appendChild(css);
 
