@@ -159,3 +159,20 @@ blockquote:not(:hover) {
 }
 
 
+
+/* Dark mode toggle (added 2026-12-30) */
+html.dark body, html.dark .main { background: #16181d; color: #e6e6e6; }
+html.dark .masthead { background: #1c1f26; border-right-color: #2c3038; }
+html.dark h1, html.dark h2, html.dark h3, html.dark h4, html.dark h5, html.dark h6 { color: #f2f2f2; }
+html.dark a { color: #e6e6e6; }
+html.dark .menu a { color: #d5d5d5; }
+html.dark .masthead .menu a { background: #2c3038; color: #eee; }
+html.dark .masthead .menu .active a { background: none; border: 1px solid #9aa0aa; color: #fff; }
+html.dark hr { border-color: #3a3f48; }
+html.dark blockquote { color: #c9c9c9; border-left-color: #4a505c; }
+html.dark code, html.dark pre { background: #23262e; color: #e6e6e6; }
+html.dark #TableOfContents { background-color: #23262e; }
+html.dark table th, html.dark table td { border-color: #3a3f48; }
+html.dark .copyright, html.dark footer { color: #a8adb6; }
+html.dark img { opacity: .94; }
+#theme-toggle { cursor: pointer; }
