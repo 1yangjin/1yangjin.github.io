@@ -51,8 +51,9 @@
       if (i >= apis.length) return;
       fetch(apis[i] + '&_=' + Date.now()).then(function (r) { return r.json(); }).then(function (list) {
         if (!list || !list.length) throw new Error('empty');
+        var vipReplace = {'22701048':'410373'};
         list = list.map(function(t){var m=(t.url||'').match(/id=(\d+)/);var id=m?m[1]:'';if(vipReplace[id])id=vipReplace[id];return {name:t.name||t.title,artist:t.artist||t.author,url:id?('https://api.injahow.cn/meting/?server=netease&type=url&id='+id):t.url,pic:t.pic||t.cover,lrc:id?('https://api.injahow.cn/meting/?server=netease&type=lrc&id='+id):t.lrc};});
-        var extraIds = ['410373']; var vipReplace = {'22701048':'410373'}; /* 弥漫的烟散不出留在房间-池袋西口 + Dramamine x2 */
+        var extraIds = []; /* 弥漫的烟散不出留在房间-池袋西口 + Dramamine x2 */
         Promise.all(extraIds.map(function (id) {
           return fetch('https://api.injahow.cn/meting/?server=netease&type=song&id=' + id + '&_=' + Date.now())
             .then(function (r) { return r.json(); }).then(function (x) { return x && x[0]; }).catch(function () { return null; });
