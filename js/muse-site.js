@@ -18,10 +18,12 @@
     '#aplayer.aplayer-fixed{background:transparent;box-shadow:none;max-width:340px;z-index:9999}',
     '#aplayer .aplayer-title,#aplayer .aplayer-author{color:#333}',
     '#aplayer .aplayer-list{background:rgba(255,255,255,.9)}',
+    '#aplayer.aplayer-fixed:hover .aplayer-body{width:min(340px,calc(100vw - 20px))}',
+    '#aplayer .aplayer-body{background:rgba(255,255,255,.55)}',
     /* lyrics: no frosted glass over them, keep readable on any background */
     '.aplayer-lrc{bottom:76px!important;background:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;z-index:10000!important;pointer-events:none}',
-    '.aplayer-lrc p{color:#444!important;text-shadow:0 1px 2px rgba(255,255,255,.95),0 0 8px rgba(255,255,255,.9)}',
-    '.aplayer-lrc p.aplayer-lrc-current{color:#111!important;font-weight:600}'
+    'body .aplayer-lrc p{color:#444!important;text-shadow:0 1px 2px rgba(255,255,255,.95),0 0 8px rgba(255,255,255,.9)}',
+    'body .aplayer-lrc p.aplayer-lrc-current{color:#111!important;font-weight:600}'
   ].join('\n');
   document.head.appendChild(css);
 
