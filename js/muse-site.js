@@ -49,7 +49,7 @@
     ];
     function tryApi(i) {
       if (i >= apis.length) return;
-      fetch(apis[i]).then(function (r) { return r.json(); }).then(function (list) {
+      fetch(apis[i] + '&_=' + Date.now()).then(function (r) { return r.json(); }).then(function (list) {
         if (!list || !list.length) throw new Error('empty');
         window.__musePlayer = new APlayer({
           container: div, fixed: true, mini: false, autoplay: false,
