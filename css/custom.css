@@ -158,3 +158,23 @@ blockquote:not(:hover) {
   }
 }
 
+
+/* Dark mode: follows system preference (added 2026-12-30) */
+@media (prefers-color-scheme: dark) {
+  body { background: #1a1a1a; color: #e0e0e0; }
+  .main { background: #1a1a1a; color: #e0e0e0; }
+  .masthead { background: #222; border-right-color: #333; }
+  h1, h2, h3, h4, h5, h6 { color: #f0f0f0; }
+  a { color: #e0e0e0; }
+  a:hover { color: #fff; }
+  .menu a { color: #ccc; }
+  .masthead .menu a { background: #333; color: #eee; }
+  .masthead .menu .active a { background: none; border-color: #888; color: #fff; }
+  hr { border-color: #444; }
+  blockquote { color: #bbb; border-left-color: #555; }
+  code, pre { background: #2a2a2a; color: #e0e0e0; }
+  #TableOfContents { background-color: #2a2a2a; }
+  table th, table td { border-color: #444; }
+  img { opacity: .92; }
+  .copyright, footer { color: #999; }
+}
