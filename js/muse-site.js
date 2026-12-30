@@ -51,9 +51,20 @@
       if (i >= apis.length) return;
       fetch(apis[i] + '&_=' + Date.now()).then(function (r) { return r.json(); }).then(function (list) {
         if (!list || !list.length) throw new Error('empty');
-        window.__musePlayer = new APlayer({
+        var extraIds = ['2139185326', '2621452337']; /* Dramamine x2, added 2026-12-30, API cache lag */
+        Promise.all(extraIds.map(function (id) {
+          return fetch('https://api.injahow.cn/meting/?server=netease&type=song&id=' + id + '&_=' + Date.now())
+            .then(function (r) { return r.json(); }).then(function (x) { return x && x[0]; }).catch(function () { return null; });
+        })).then(function (extra) {
+          var seen = {};
+          list.forEach(function (t) { seen[t.name + '|' + t.artist] = true; });
+          extra.reverse().forEach(function (t) {
+            if (t && !seen[t.name + '|' + t.artist]) list.unshift(t);
+          });
+          window.__musePlayer = new APlayer({
           container: div, fixed: true, mini: false, autoplay: false,
           order: 'random', volume: 0.8, lrcType: 3, audio: list
+          });
         });
       }).catch(function () { tryApi(i + 1); });
     }
