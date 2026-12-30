@@ -52,7 +52,7 @@
       if (i >= apis.length) return;
       fetch(apis[i] + '&_=' + Date.now()).then(function (r) { return r.json(); }).then(function (list) {
         if (!list || !list.length) throw new Error('empty');
-        var extraIds = ['2139185326', '2621452337']; /* Dramamine x2, added 2026-12-30, API cache lag */
+        var extraIds = ['3437184607', '2139185326', '2621452337']; /* 弥漫的烟散不出留在房间-池袋西口 + Dramamine x2 */
         Promise.all(extraIds.map(function (id) {
           return fetch('https://api.injahow.cn/meting/?server=netease&type=song&id=' + id + '&_=' + Date.now())
             .then(function (r) { return r.json(); }).then(function (x) { return x && x[0]; }).catch(function () { return null; });
