@@ -161,19 +161,11 @@ blockquote:not(:hover) {
 
 
 
-/* Dark mode toggle, Huawei-style soft dark (added 2026-12-30) */
-html.dark body, html.dark .main { background: #141414; color: #a3a3a3; }
-html.dark .masthead { background: #141414; border-right-color: #2a2a2a; }
-html.dark h1, html.dark h2, html.dark h3, html.dark h4, html.dark h5, html.dark h6 { color: #b8b8b8; }
-html.dark a { color: #a3a3a3; }
-html.dark .menu a { color: #9e9e9e; }
-html.dark .masthead .menu a { background: #3a3a3a; color: #ababab; }
-html.dark .masthead .menu .active a { background: #1e1e1e; border: 1px solid #555; color: #c2c2c2; }
-html.dark hr { border-color: #333; }
-html.dark blockquote { color: #8f8f8f; border-left-color: #444; }
-html.dark code, html.dark pre { background: #1e1e1e; color: #a3a3a3; }
-html.dark #TableOfContents { background-color: #1e1e1e; }
-html.dark table th, html.dark table td { border-color: #333; }
-html.dark .copyright, html.dark footer { color: #8a8a8a; }
-html.dark img { opacity: .9; }
+
+/* Dark mode: mimic browser force-dark inversion, light mode untouched */
+html.dark { background: #111; }
+html.dark body { filter: invert(0.92) hue-rotate(180deg); background: #fff; }
+html.dark img, html.dark video, html.dark iframe { filter: invert(1) hue-rotate(180deg) brightness(0.85); }
+html.dark #aplayer { filter: invert(0.92) hue-rotate(180deg); }
+html.dark #aplayer img { filter: invert(1) hue-rotate(180deg) brightness(0.85); }
 #theme-toggle { cursor: pointer; }
