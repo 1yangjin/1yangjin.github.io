@@ -24,8 +24,8 @@
     '#aplayer .aplayer-list{background:rgba(255,255,255,.9)}',
     /* lyrics: no frosted glass over them, keep readable on any background */
     '.aplayer-lrc{background:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;z-index:10000!important;pointer-events:none}',
-    '.aplayer-lrc p{color:#eee!important;text-shadow:0 1px 3px rgba(0,0,0,.85),0 0 6px rgba(0,0,0,.6)}',
-    '.aplayer-lrc p.aplayer-lrc-current{color:#fff!important;font-weight:600}'
+    '.aplayer-lrc p{color:#444!important;text-shadow:0 1px 2px rgba(255,255,255,.95),0 0 8px rgba(255,255,255,.9)}',
+    '.aplayer-lrc p.aplayer-lrc-current{color:#111!important;font-weight:600}'
   ].join('\n');
   document.head.appendChild(css);
 
@@ -71,9 +71,18 @@
         var doc = new DOMParser().parseFromString(html, 'text/html');
         var next = doc.querySelector('article.main');
         var cur = document.querySelector('article.main');
-        if (!next || !cur) throw new Error('no main');
-        cur.innerHTML = next.innerHTML;
-        document.title = doc.title;
+        if (!cur) throw new Error('no main');
+        if (next) {
+          cur.innerHTML = next.innerHTML;
+        } else {
+          /* older posts have malformed HTML that DOMParser reshapes;
+             fall back to extracting article.main by regex */
+          var m = html.match(/<article class="main">([\s\S]*?)<\/article>/);
+          if (!m) throw new Error('no main in fetched page');
+          cur.innerHTML = m[1];
+        }
+        var tm = html.match(/<title[^>]*>([^<]*)<\/title>/);
+        document.title = tm ? tm[1] : doc.title;
         if (push) history.pushState({ pjax: true }, '', url);
         window.scrollTo(0, 0);
       })
