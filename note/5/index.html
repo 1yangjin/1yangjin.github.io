@@ -117,7 +117,34 @@ var _hmt = _hmt || [];
   </footer>
   </article>
   
-  <details id="site-music-player" style="position:fixed;right:12px;bottom:12px;z-index:9999;background:#fff;border:1px solid #ddd;border-radius:12px;box-shadow:0 4px 20px rgba(0,0,0,.18);padding:6px 10px;max-width:calc(100vw - 24px)"><summary style="cursor:pointer;font-size:14px">🎵 Website Box 歌单</summary><iframe title="网易云歌单 Website Box" src="https://music.163.com/outchain/player?type=0&id=6913419280&auto=0&height=430" width="330" height="450" style="border:0;max-width:100%" loading="lazy"></iframe></details><script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aplayer@1.10.1/dist/APlayer.min.css">
+<style>
+#aplayer.aplayer-fixed{background:transparent;box-shadow:none;max-width:340px}
+#aplayer .aplayer-body{background:rgba(255,255,255,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-radius:8px 8px 0 0}
+#aplayer .aplayer-lrc{background:transparent;text-shadow:0 1px 2px rgba(255,255,255,.9)}
+#aplayer .aplayer-lrc p{color:#555}
+#aplayer .aplayer-lrc p.aplayer-lrc-current{color:#111}
+#aplayer .aplayer-list{background:rgba(255,255,255,.85);backdrop-filter:blur(8px)}
+</style>
+<div id="aplayer"></div>
+<script src="https://cdn.jsdelivr.net/npm/aplayer@1.10.1/dist/APlayer.min.js"></script>
+<script>
+(function(){
+  var apis=[
+    'https://api.injahow.cn/meting/?server=netease&type=playlist&id=6913419280',
+    'https://api.moeyao.cn/meting/?server=netease&type=playlist&id=6913419280',
+    'https://api.i-meto.com/meting/api?server=netease&type=playlist&id=6913419280'
+  ];
+  function tryApi(i){
+    if(i>=apis.length) return;
+    fetch(apis[i]).then(function(r){return r.json();}).then(function(list){
+      if(!list||!list.length) throw new Error('empty');
+      new APlayer({container:document.getElementById('aplayer'),fixed:true,mini:false,autoplay:false,order:'random',volume:0.8,lrcType:3,audio:list});
+    }).catch(function(){tryApi(i+1);});
+  }
+  tryApi(0);
+})();
+</script><script>
 (function(){
   function isHome(u){return u.pathname==='/yangjin.github.io/'||u.pathname==='/yangjin.github.io/index.html';}
   async function go(url,push){
