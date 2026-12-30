@@ -65,6 +65,17 @@
     document.body.appendChild(s);
   }
 
+  /* ---------- nav active state ---------- */
+  function updateNav(url) {
+    var path = new URL(url, location.href).pathname;
+    document.querySelectorAll('.masthead .menu li').forEach(function (li) {
+      var a = li.querySelector('a'); if (!a) return;
+      var ap = new URL(a.href).pathname;
+      var active = ap === '/' ? path === '/' : path.indexOf(ap) === 0;
+      li.classList.toggle('active', active);
+    });
+  }
+
   /* ---------- PJAX navigation ---------- */
   function go(url, push) {
     fetch(url, { headers: { 'X-Requested-With': 'pjax' } })

@@ -178,3 +178,20 @@ blockquote:not(:hover) {
   img { opacity: .92; }
   .copyright, footer { color: #999; }
 }
+
+  html.dark body { background: #1a1a1a; color: #e0e0e0; }
+  html.dark .main { background: #1a1a1a; color: #e0e0e0; }
+  html.dark .masthead { background: #222; border-right-color: #333; }
+  html.dark h1, html.dark h2, html.dark h3, html.dark h4, html.dark h5, html.dark h6 { color: #f0f0f0; }
+  html.dark a { color: #e0e0e0; }
+  html.dark a:hover { color: #fff; }
+  html.dark .menu a { color: #ccc; }
+  html.dark .masthead .menu a { background: #333; color: #eee; }
+  html.dark .masthead .menu .active a { background: none; border-color: #888; color: #fff; }
+  html.dark hr { border-color: #444; }
+  html.dark blockquote { color: #bbb; border-left-color: #555; }
+  html.dark code, html.dark pre { background: #2a2a2a; color: #e0e0e0; }
+  html.dark #TableOfContents { background-color: #2a2a2a; }
+  html.dark table th, html.dark table td { border-color: #444; }
+  html.dark img { opacity: .92; }
+  html.dark .copyright, html.dark footer { color: #999; }

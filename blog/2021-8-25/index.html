@@ -3,6 +3,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="color-scheme" content="light dark">
+    <script>(function(){try{var t=localStorage.getItem("theme");if(t==="dark"||(!t&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.classList.add("dark")}catch(e){}})()</script>
     <meta name="viewport" content="width=device-width, initial-scale=1"><!可视区域缩放>
     <meta name="HandheldFriendly" content="True"><!老设备优化>
     <meta name="MobileOptimized" content="320"><!微软设备优化>
@@ -25,7 +26,7 @@
 
     <link rel="stylesheet" href="/css/style.css?v=20261230h" />
     <link rel="stylesheet" href="/css/fonts.css" />
-    <link rel="stylesheet" href="/css/custom.css?v=20261230h" />
+    <link rel="stylesheet" href="/css/custom.css?v=20261230i" />
 
     
   </head>
@@ -52,6 +53,7 @@
   <li><a href="/note/">随迹</a></li>
   
   <li><a href="/work/">作品</a></li>
+  <li><a href="#" onclick="event.preventDefault();var d=document.documentElement.classList.toggle('dark');try{localStorage.setItem('theme',d?'dark':'light')}catch(e){}">🌙</a></li>
 		      
   </ul>
 </nav>
@@ -95,5 +97,5 @@
   </footer>
   </article>
   
-  <script src="/js/muse-site.js?v=20261230h" defer></script></body>
+  <script src="/js/muse-site.js?v=20261230i" defer></script></body>
 </html>
