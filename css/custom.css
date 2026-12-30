@@ -165,7 +165,7 @@ blockquote:not(:hover) {
 
 /* Dark mode: sampled from Huawei browser force-dark look */
 html.dark body, html.dark .main { background: #121212; color: #9a9a9a; }
-html.dark .masthead { background: #121212; border-right-color: #2b2b2b; }
+html.dark .masthead { background: #121212; border-right-color: #2b2b2b; border-bottom: 3px solid #6a6a6a; }
 html.dark h1, html.dark h2, html.dark h3, html.dark h4, html.dark h5, html.dark h6 { color: #a8a8a8; }
 html.dark a { color: #9a9a9a; }
 html.dark .masthead .menu a { background: #4d4d4d; color: #9a9a9a; }
